@@ -1,0 +1,689 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+
+
+*{
+
+box-sizing:border-box;
+
+font-family:Vazirmatn,sans-serif;
+
+}
+
+
+
+body{
+
+margin:0;
+
+height:100vh;
+
+overflow:hidden;
+
+}
+
+
+
+/* بک گراند */
+
+.background{
+
+width:100%;
+
+height:100%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+
+background:
+linear-gradient(
+120deg,
+#ff9ecf,
+#6b1b7a,
+#120018
+);
+
+
+background-size:300% 300%;
+
+
+animation:
+gradientMove 10s ease infinite;
+
+}
+
+
+
+@keyframes gradientMove {
+
+
+0%{
+
+background-position:0% 50%;
+
+}
+
+
+50%{
+
+background-position:100% 50%;
+
+}
+
+
+100%{
+
+background-position:0% 50%;
+
+}
+
+
+}
+
+
+
+/* کارت */
+
+.card{
+
+
+width:90%;
+
+max-width:430px;
+
+
+padding:clamp(25px,5vw,45px);
+
+
+text-align:center;
+
+
+background:
+
+rgba(255,255,255,.15);
+
+
+backdrop-filter:blur(20px);
+
+
+border-radius:35px;
+
+
+box-shadow:
+
+0 25px 70px rgba(0,0,0,.35);
+
+
+color:white;
+
+
+position:relative;
+
+
+animation:show .8s;
+
+}
+
+
+
+@keyframes show{
+
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+
+}
+
+
+
+/* قلب اصلی */
+
+.heart{
+
+font-size:70px;
+
+filter:
+drop-shadow(0 0 20px #ff4d9d);
+
+animation:
+heartbeat 1.2s infinite;
+
+}
+
+
+
+@keyframes heartbeat{
+
+
+0%,100%{
+
+transform:scale(1);
+
+}
+
+
+50%{
+
+transform:scale(1.18);
+
+}
+
+
+}
+
+
+
+
+h1{
+
+font-size:clamp(22px,5vw,32px);
+
+}
+
+
+
+#question{
+
+font-size:clamp(16px,3vw,20px);
+
+min-height:90px;
+
+line-height:2;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+}
+
+
+
+
+/* دکمه ها */
+
+.buttons{
+
+margin-top:25px;
+
+}
+
+
+
+button{
+
+
+border:none;
+
+padding:13px 35px;
+
+border-radius:50px;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+
+
+
+#yes{
+
+background:#ff4d9d;
+
+color:white;
+
+position:relative;
+
+z-index:10;
+
+}
+
+
+
+#yes:hover{
+
+transform:scale(1.1);
+
+}
+
+
+
+
+
+/* محدوده فرار */
+
+#buttonArea{
+
+position:absolute;
+
+width:min(600px,90vw);
+
+height:350px;
+
+top:50%;
+
+left:50%;
+
+transform:translate(-50%,-50%);
+
+pointer-events:none;
+
+}
+
+
+
+
+#no{
+
+
+background:white;
+
+color:#ff4d9d;
+
+
+position:absolute;
+
+
+pointer-events:auto;
+
+
+z-index:100;
+
+
+left:50%;
+
+
+top:50%;
+
+
+transform:translate(-50%,-50%);
+
+
+transition:all .15s ease-out;
+
+
+}
+
+
+
+
+
+#message{
+
+margin-top:25px;
+
+min-height:30px;
+
+}
+
+
+
+/* مخفی بودن بازی اول */
+
+#game{
+
+display:none;
+
+}
+
+
+
+
+
+/* انیمیشن سوال */
+
+.question-out{
+
+animation:
+questionOut .35s forwards;
+
+}
+
+
+
+.question-in{
+
+animation:
+questionIn .45s forwards;
+
+}
+
+
+
+
+@keyframes questionOut{
+
+
+from{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+
+to{
+
+opacity:0;
+
+transform:translateY(-20px);
+
+}
+
+
+}
+
+
+
+
+
+@keyframes questionIn{
+
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+
+}
+
+
+
+
+
+/* حرکت کارت */
+
+.card-change{
+
+animation:
+cardChange .4s;
+
+}
+
+
+
+
+@keyframes cardChange{
+
+
+50%{
+
+transform:scale(1.03);
+
+}
+
+
+}
+
+
+
+
+/* قلب های شناور */
+
+
+.floating-hearts span{
+
+
+position:absolute;
+
+
+color:#ff8fcf;
+
+
+font-size:25px;
+
+
+text-shadow:
+
+0 0 8px #ff8fcf,
+
+0 0 20px #ff4d9d,
+
+0 0 35px #ff4d9d;
+
+
+opacity:.7;
+
+
+animation:
+float 8s infinite;
+
+
+}
+
+
+
+
+
+.floating-hearts span:nth-child(1){
+
+left:10%;
+
+animation-delay:0s;
+
+}
+
+
+
+.floating-hearts span:nth-child(2){
+
+left:30%;
+
+animation-delay:2s;
+
+}
+
+
+
+.floating-hearts span:nth-child(3){
+
+left:60%;
+
+animation-delay:4s;
+
+}
+
+
+
+.floating-hearts span:nth-child(4){
+
+left:80%;
+
+animation-delay:1s;
+
+}
+
+
+
+.floating-hearts span:nth-child(5){
+
+left:45%;
+
+animation-delay:3s;
+
+}
+
+
+
+
+
+@keyframes float{
+
+
+from{
+
+bottom:-50px;
+
+opacity:0;
+
+}
+
+
+
+50%{
+
+opacity:1;
+
+}
+
+
+
+to{
+
+bottom:110%;
+
+opacity:0;
+
+}
+
+
+}
+
+
+
+
+
+/* ریسپانسیو */
+
+
+@media(max-width:500px){
+
+
+.buttons{
+
+display:flex;
+
+flex-direction:column;
+
+gap:10px;
+
+}
+
+
+
+button{
+
+width:100%;
+
+}
+
+
+}
+.pixel-me{
+
+position:absolute;
+
+bottom:-35px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+z-index:5;
+
+}
+
+
+.pixel-me img{
+
+width:90px;
+
+image-rendering:pixelated;
+
+animation:
+pixelFloat 2s infinite ease-in-out;
+
+filter:
+drop-shadow(0 10px 15px rgba(0,0,0,.3));
+
+}
+.pixel-me{
+    position:absolute;
+    bottom:-70px;
+    left:10px;
+    z-index:5;
+    pointer-events:none;
+}
+
+.pixel-me img{
+    width:300px;   /* بزرگ‌ترش کردم */
+    image-rendering:pixelated;
+    animation:pixelFloat 2s infinite ease-in-out;
+    filter:drop-shadow(0 10px 15px rgba(0,0,0,.3));
+}
+.pixel-me img{
+    width:300px;
+    image-rendering:pixelated;
+    animation:pixelFloat 2s infinite ease-in-out;
+}
+
+
+@keyframes pixelFloat{
+
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+
+50%{
+
+transform:translateY(-8px);
+
+}
+
+
+}
+@media(max-width:500px){
+
+    .pixel-me{
+        bottom:-35px;
+        left:50%;
+        transform:translateX(-50%);
+    }
+
+
+    .pixel-me img{
+        width:120px;
+    }
+
+}
